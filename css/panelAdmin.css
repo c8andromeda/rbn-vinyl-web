@@ -1,0 +1,37 @@
+.sidebar {
+    width: 300px;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.sidebar .nav-link {
+    color: #495057;
+    border-radius: 7px;
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+.sidebar .nav-link:hover {
+    background: #f0f4f8;
+    color: #087db5;
+}
+
+.sidebar .nav-link.active {
+    background: #087db5;
+    color: white;
+}
+
+.container-fluid.grande, main.grande{
+    margin-left: 300px;
+    padding: 0;
+}
+.navbar{
+    padding: 30px;
+}
+
+.ampliar{
+    min-height: 60vh;
+}
