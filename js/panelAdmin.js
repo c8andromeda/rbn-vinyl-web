@@ -15,6 +15,12 @@ const getVynil = async (idVinyl) => {
     return await response.json();
 }
 
+const getVynils = async () => {
+    const response = await fetch(`http://localhost:3000/vinyl/`);
+    return await response.json();
+}
+
+
 
 const vynil = {
     "portada": null,
