@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vinyl Store</title>
     <link rel="stylesheet" href="../css/panelAdmin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
@@ -72,29 +73,23 @@
         <div class="container-fluid grande">
             <nav class="navbar navbar-expand-lg w-100">
                 <div class="container-fluid">
-                    <a class="navbar-brand" href="#">Vinyl Store</a>
+                    <img src="../img/discoAzulpng" alt="Vinilo Azul" width="35" height="35">
+                    <a class="navbar-brand ms-2" href="#">Vinyl Store</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100 d-flex justify-content-between">
                             <li class="nav-item">
-                                <a class="nav-link" href="#">● SISTEMAS DE AUDIO & CATÁLOGO
-                                    OPERATIVOS |</a>
+                                <a class="nav-link" href="#">● Panel de administración</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Servidor Audiofilo CDMX ● Latencia 12 ms</a>
+                                
+                                <a class="nav-link" href="#"> <i class="fa-regular fa-user"></i> Carlos Vega</a>
                             </li>
-                            <div>
-                                <i></i>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#">Carlos Vega</a>
-                                </li>
-                            </div>
                         </ul>
-
                     </div>
                 </div>
             </nav>
@@ -103,22 +98,14 @@
 
     <main class="grande bg-body-tertiary ps-8 pe-5">
         <div class="row">
-            <div class="col-md-3">
-                <p>CATÁLOGO ● REGISTRO <br>
-                    MAESTRO</p>
-            </div>
-            <div class="col-md-9">
-                <p>MODO EDICIÓN HABILITADO</p>
-            </div>
-            <div class="col-md-6">
+            <div class="col-md-6 mt-3">
                 <h1>Panel de administración <br>
-                    Consola Curatorial
+                    Gestión de vinilos
                 </h1>
-                <p>Gestión integral del catálogo físico, prensajes y control
-                    de stock en tiempo real.
+                <p>Administra el catálogo, registra nuevos álbumes y controla los precios y existencias de tu tienda.
                 </p>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-6 mt-5">
                 <nav class="navbar me-5">
                     <div class="container">
                         <form class="d-flex w-100" role="search">
@@ -128,56 +115,34 @@
                         </form>
                     </div>
                 </nav>
-
-                <div class="row d-flex align-items-center mt-2">
-                    <div class="col-md-6">
-                        <div class="dropdown">
-                            <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
-                                Dropdown button
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Action</a></li>
-                                <li><a class="dropdown-item" href="#">Another action</a></li>
-                                <li><a class="dropdown-item" href="#">Something else here</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Dropdown button
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
 
         <div class="row tarjetas">
             <div class="col-md-3">
-                <div class="card-body card">
+                <div class="card-body card border-primary">
                     <h5 class="card-title">TOTAL EN CATÁLOGO</h5>
                     <p class="card-text">1248</p>
                     <a href="#" class="btn btn-primary">Go somewhere</a>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card-body card">
-                    <h5 class="card-title">TOTAL EN CATÁLOGO</h5>
+                <div class="card-body card border-primary">
+                    <h5 class="card-title">STOCK DISPONIBLE</h5>
                     <p class="card-text">1248</p>
                     <a href="#" class="btn btn-primary">Go somewhere</a>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card-body card">
-                    <h5 class="card-title">TOTAL EN CATÁLOGO</h5>
+                <div class="card-body card border-primary">
+                    <h5 class="card-title">GÉNEROS <br> ACTIVOS</h5>
                     <p class="card-text">1248</p>
                     <a href="#" class="btn btn-primary">Go somewhere</a>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="card-body card">
-                    <h5 class="card-title">TOTAL EN CATÁLOGO</h5>
+                <div class="card-body card border-primary">
+                    <h5 class="card-title">VALOR DE INVENTARIO</h5>
                     <p class="card-text">1248</p>
                     <a href="#" class="btn btn-primary">Go somewhere</a>
                 </div>
@@ -197,6 +162,7 @@
                                 <th scope="col">Año</th>
                                 <th scope="col">Precio</th>
                                 <th scope="col">Stock</th>
+                                <th scope="col">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -208,51 +174,10 @@
                                 <td>1959</td>
                                 <td>$38.00</td>
                                 <td>14 uds.</td>
-                            </tr>
-                            <tr>
-                                <td><img src="..." alt="Portada de Kind of Blue" width="40"></td>
-                                <td>Kind of Blue</td>
-                                <td>Miles Davis</td>
-                                <td>Jazz</td>
-                                <td>1959</td>
-                                <td>$38.00</td>
-                                <td>14 uds.</td>
-                            </tr>
-                            <tr>
-                                <td><img src="..." alt="Portada de Kind of Blue" width="40"></td>
-                                <td>Kind of Blue</td>
-                                <td>Miles Davis</td>
-                                <td>Jazz</td>
-                                <td>1959</td>
-                                <td>$38.00</td>
-                                <td>14 uds.</td>
-                            </tr>
-                            <tr>
-                                <td><img src="..." alt="Portada de Kind of Blue" width="40"></td>
-                                <td>Kind of Blue</td>
-                                <td>Miles Davis</td>
-                                <td>Jazz</td>
-                                <td>1959</td>
-                                <td>$38.00</td>
-                                <td>14 uds.</td>
-                            </tr>
-                            <tr>
-                                <td><img src="..." alt="Portada de Kind of Blue" width="40"></td>
-                                <td>Kind of Blue</td>
-                                <td>Miles Davis</td>
-                                <td>Jazz</td>
-                                <td>1959</td>
-                                <td>$38.00</td>
-                                <td>14 uds.</td>
-                            </tr>
-                            <tr>
-                                <td><img src="..." alt="Portada de Kind of Blue" width="40"></td>
-                                <td>Kind of Blue</td>
-                                <td>Miles Davis</td>
-                                <td>Jazz</td>
-                                <td>1959</td>
-                                <td>$38.00</td>
-                                <td>14 uds.</td>
+                                <td>
+                                    <button class="btn btn-warning">Editar</button>
+                                    <button class="btn btn-danger mt-2">Eliminar</button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -260,44 +185,47 @@
             </div>
 
             <div class="col-md-4">
-                <form>
-                    <h3>Registrar / Editar <br> Vinilo</h3>
+                <form class="border border-dark rounded-3 p-4 shadow-sm">
+                    <h3>Registrar / Editar <strong> Vinilo </strong> </h3>
                     <div class="mb-3">
                         <label for="nombre" class="form-label">NOMBRE DEL ÁLBUM</label>
                         <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp">
                     </div>
                     <div class="mb-3">
-                        <label for="nombre" class="form-label">NOMBRE DEL ÁLBUM</label>
-                        <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp">
+                        <label for="artista" class="form-label">ARTISTA PRINCIPAL</label>
+                        <input type="text" class="form-control" id="artista" aria-describedby="nombreHelp">
                     </div>
                     <div class="mb-3 d-flex">
                         <div>
-                            <label for="nombre" class="form-label">NOMBRE DEL ÁLBUM</label>
-                            <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp">
+                            <label for="genero" class="form-label">GÉNERO MUSICAL</label>
+                            <input type="text" class="form-control" id="genero" aria-describedby="nombreHelp">
                         </div>
                         <div class="ms-3">
-                            <label for="nombre" class="form-label">NOMBRE DEL ÁLBUM</label>
-                            <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp">
+                            <br>
+                            <label for="anio" class="form-label">AÑO </label> 
+                            <input type="number" class="form-control" id="anio" aria-describedby="nombreHelp">
                         </div>
                     </div>
                     <div class="mb-3 d-flex">
                         <div>
-                            <label for="nombre" class="form-label">NOMBRE DEL ÁLBUM</label>
-                            <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp">
+                            <label for="precio" class="form-label">PRECIO <br> ($ USD)</label>
+                            <input type="number" class="form-control" id="precio" aria-describedby="nombreHelp">
                         </div>
                         <div class="ms-3">
-                            <label for="nombre" class="form-label">NOMBRE DEL ÁLBUM</label>
-                            <input type="text" class="form-control" id="nombre" aria-describedby="nombreHelp">
+                            <label for="stock" class="form-label">NOMBRE DEL ÁLBUM</label>
+                            <input type="number" class="form-control" id="stock" aria-describedby="nombreHelp">
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="nombre" class="form-label">DESCRIPCIÓN CURATORIAL</label> <br>
+                        <label for="descripcion" class="form-label">DESCRIPCIÓN CURATORIAL</label> <br>
                         <textarea name="descripcion" id="descripcion" class="w-100"></textarea>
                     </div>
-                    <div class="d-flex justify-content-center">
-                        <button type="submit" class="btn btn-primary me-3">Submit</button>
-                        <button type="submit" class="btn btn-primary">Submit</button>
+                    <div class="mb-3">
+                        <label for="url" class="form-label"> URL DE LA PORTADA</label>
+                        <input type="url" class="form-control" id="url" aria-describedby="nombreHelp">
                     </div>
+                    <div class="d-flex justify-content-center mb-3">
+                        <button type="submit" class="btn btn-primary w-100">Guardar cambios</button>
                 </form>
             </div>
         </div>
