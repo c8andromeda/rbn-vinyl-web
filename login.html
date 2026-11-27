@@ -2,37 +2,34 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <!-- Esta línea hace que la página se adapte al celular (responsive) -->
+ 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VINYL STORE - Inicio de sesión</title>
 
-  <!-- Bootstrap (la misma versión que usa el index.html del equipo) -->
+  
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
-  <!-- Fuentes de Google: Playfair Display (títulos) y Plus Jakarta Sans (texto) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
-  <!-- Íconos de Google (se usan escribiendo el nombre del ícono, ej: "mail") -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
-  <!-- Nuestro CSS va de último para poder cambiar los colores de Bootstrap -->
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
 
-  <!-- Barra de arriba -->
+  
   <header class="d-flex justify-content-between align-items-center px-3 px-md-5 py-3">
     <a href="index.html" class="enlace-volver d-flex align-items-center gap-1">
       <span class="material-symbols-outlined">arrow_back</span> Regresar a la tienda
     </a>
-    <!-- d-none d-md-flex: escondido en celular, visible en computador -->
+   
     <div class="marca d-none d-md-flex align-items-center gap-2">
       <span class="disco disco-mini"></span> VINYL STORE
     </div>
-    <!-- d-md-none: visible en celular, escondido en computador -->
+    
     <span class="chip d-md-none">● TERMINAL SEGURA</span>
   </header>
 
   <main class="container contenedor pb-4">
 
-    <!-- Encabezado que solo se ve en el celular -->
+ 
     <div class="text-center mb-3 d-md-none">
       <div class="disco disco-grande mx-auto mb-3"></div>
       <p class="texto-azul letras-separadas mb-0">ARCHIVOS &amp; CURADURÍA</p>
@@ -40,10 +37,10 @@
       <p class="text-secondary">Gabinete de control analógico • Edición 2024</p>
     </div>
 
-    <!-- row g-0: una fila de Bootstrap sin espacio entre columnas -->
+   
     <section class="row g-0 bg-white rounded-4 shadow overflow-hidden tarjeta">
 
-      <!-- Columna negra (izquierda): 5 de 12 partes, solo en computador -->
+     
       <aside class="col-md-5 d-none d-md-block panel-oscuro text-white p-4">
         <div class="d-flex justify-content-between pequeno">
           <span class="texto-azul">● AUDIO FIDELITY MASTER</span>
@@ -52,12 +49,12 @@
         <div class="disco disco-mediano my-4"></div>
         <p class="pequeno mb-1">TERMINAL ARCHIVAL</p>
         <h2 class="titulo mb-4">Matriz de Prensa &amp; Catálogo</h2>
-        <!-- img-fluid: la imagen se ajusta al ancho de la columna -->
+    
         <img src="img/tocadiscos.jpg" alt="Tocadiscos con un vinilo azul" class="img-fluid rounded-3 mb-4">
         <p class="fst-italic text-white-50 small">Gabinete de control analógico • Edición 2024. Presentando el patrimonio sonoro con rigor técnico y pasión acústica.</p>
       </aside>
 
-      <!-- Columna del formulario (derecha): 7 de 12 partes en computador, todo el ancho en celular -->
+     
       <div class="col-md-7 p-4 p-md-5 text-center text-md-start">
         <span class="chip d-none d-md-inline-block">● ARCHIVOS &amp; CURADURÍA</span>
         <h1 class="titulo mt-2">Bienvenido de nuevo</h1>
@@ -69,15 +66,15 @@
           Acceso exclusivo para administradores y curadores de VINYL STORE.</p>
         </div>
 
-        <!-- novalidate: desactiva la validación del navegador porque la hacemos nosotros en JavaScript -->
+       
         <form id="formulario-login" class="text-start" novalidate>
 
-          <!-- mb-3: margen abajo -->
+        
           <div class="mb-3">
             <label for="correo" class="form-label fw-semibold d-flex justify-content-between">
               Correo electrónico <span class="texto-azul small">Requerido</span>
             </label>
-            <!-- input-group: junta el ícono y el input en una sola caja -->
+            
             <div class="input-group">
               <span class="input-group-text"><span class="material-symbols-outlined">mail</span></span>
               <input type="email" id="correo" class="form-control" placeholder="curador@vinylstore.com">
@@ -91,21 +88,20 @@
             <div class="input-group">
               <span class="input-group-text"><span class="material-symbols-outlined">lock</span></span>
               <input type="password" id="password" class="form-control" placeholder="••••••••">
-              <!-- Botón del ojito para mostrar u ocultar la contraseña -->
+             
               <button type="button" id="boton-ojo" class="input-group-text">
                 <span class="material-symbols-outlined">visibility</span>
               </button>
             </div>
           </div>
 
-          <!-- form-check: el estilo de Bootstrap para casillas -->
+          
           <div class="form-check mb-3">
             <input type="checkbox" id="recordar" class="form-check-input">
             <label for="recordar" class="form-check-label small">Mantener sesión iniciada</label>
           </div>
 
-          <!-- Mensaje de error: alert-danger es la alerta roja de Bootstrap.
-               d-none lo esconde; JavaScript le quita d-none cuando hay un error -->
+          
           <div id="mensaje-error" class="alert alert-danger d-none">
             <p class="fw-semibold d-flex align-items-center gap-2 mb-1">
               <span class="material-symbols-outlined">error</span> Credenciales incorrectas
@@ -117,7 +113,7 @@
             </div>
           </div>
 
-          <!-- btn: botón de Bootstrap. w-100: ocupa todo el ancho. boton-principal: nuestro azul -->
+          
           <button type="submit" class="btn boton-principal w-100 py-3 fw-bold d-flex justify-content-center align-items-center gap-2">
             Iniciar sesión <span class="material-symbols-outlined">arrow_forward</span>
           </button>
@@ -128,7 +124,7 @@
           </button>
         </form>
 
-        <!-- flex-column en celular (uno debajo del otro), flex-md-row en computador (uno al lado del otro) -->
+        
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mt-4 small text-secondary">
           <a href="index.html" class="texto-azul">← Regresar al catálogo de la tienda</a>
           <span class="d-flex align-items-center gap-1">
