@@ -1,0 +1,10 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre": "Curador",
+      "correo": "curador@vinylstore.com",
+      "password": "vinilo123"
+    }
+  ]
+}
