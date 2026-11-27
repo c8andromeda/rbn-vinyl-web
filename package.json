@@ -1,0 +1,15 @@
+{
+  "name": "rbn-vinyl-web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "server": "json-server db.json --port 3000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "json-server": "^1.0.0-beta.15"
+  }
+}
