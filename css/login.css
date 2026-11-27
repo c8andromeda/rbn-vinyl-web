@@ -111,6 +111,14 @@ a {
   box-shadow: inset 0 0 0 8px var(--primario);
 }
 
+.texto-azul-claro {
+  color: var(--terciario);
+}
+
+.texto-sobre-foto {
+  color: white;
+  background: linear-gradient(transparent, black);
+}
 
 @media (max-width: 767px) {
   .tarjeta {
