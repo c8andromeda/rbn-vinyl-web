@@ -35,3 +35,11 @@
 .ampliar{
     min-height: 60vh;
 }
+
+.ps-8 {
+  padding-left: 5rem !important;
+}
+
+.bg-white{
+    background-color: #ffffff;
+}
