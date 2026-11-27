@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINYL STORE - Inicio de sesión</title>
+
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+ 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  
+  <header class="barra-superior">
+    <a href="index.html" class="enlace-volver">
+      <span class="material-symbols-outlined">arrow_back</span> Regresar a la tienda
+    </a>
+    <div class="marca solo-escritorio"><span class="disco-mini"></span> VINYL STORE</div>
+    <span class="chip solo-movil">● TERMINAL SEGURA</span>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Encabezado que solo se ve en el celular -->
+    <div class="encabezado-movil solo-movil">
+      <div class="disco-grande"></div>
+      <p class="etiqueta-azul">ARCHIVOS &amp; CURADURÍA</p>
+      <h2 class="nombre-tienda">VINYL STORE</h2>
+      <p class="texto-gris">Gabinete de control analógico • Edición 2024</p>
+    </div>
+
+    <section class="tarjeta">
+
+      
+      <aside class="panel-oscuro solo-escritorio">
+        <div class="fila-superior">
+          <span class="texto-azul">● AUDIO FIDELITY MASTER</span>
+          <span>33 ⅓ RPM CALIBRADO</span>
+        </div>
+        <div class="disco-mini grande"></div>
+        <p class="texto-pequeno">TERMINAL ARCHIVAL</p>
+        <h2>Matriz de Prensa &amp; Catálogo</h2>
+        <img src="img/tocadiscos.jpg" alt="Tocadiscos con un vinilo azul" class="foto">
+        <p class="cita">Gabinete de control analógico • Edición 2024. Presentando el patrimonio sonoro con rigor técnico y pasión acústica.</p>
+      </aside>
+
+      <!-- Panel del formulario (derecha) -->
+      <div class="panel-formulario">
+        <span class="chip solo-escritorio">● ARCHIVOS &amp; CURADURÍA</span>
+        <h1>Bienvenido de nuevo</h1>
+        <p class="texto-gris">Accede al panel de administración de tu tienda</p>
+
+        <div class="aviso">
+          <span class="material-symbols-outlined">lock</span>
+          <p><strong>ACCESO RESTRINGIDO</strong><br>
+          Acceso exclusivo para administradores y curadores de VINYL STORE.</p>
+        </div>
+
+        
+        <form id="formulario-login" novalidate>
+
+          <label for="correo">Correo electrónico <span class="texto-azul">Requerido</span></label>
+          <div class="campo">
+            <span class="material-symbols-outlined">mail</span>
+            <input type="email" id="correo" placeholder="curador@vinylstore.com">
+          </div>
+
+          <label for="password">Contraseña <span class="texto-azul">¿Olvidé mi contraseña?</span></label>
+          <div class="campo">
+            <span class="material-symbols-outlined">lock</span>
+            <input type="password" id="password" placeholder="••••••••">
+           
+            <button type="button" id="boton-ojo" class="boton-ojo">
+              <span class="material-symbols-outlined">visibility</span>
+            </button>
+          </div>
+
+          <label class="recordar">
+            <input type="checkbox" id="recordar"> Mantener sesión iniciada
+          </label>
+
+          <!-- Mensaje de error: empieza oculto y JavaScript lo muestra cuando algo falla -->
+          <div id="mensaje-error" class="alerta oculto">
+            <p class="alerta-titulo">
+              <span class="material-symbols-outlined">error</span> Credenciales incorrectas
+            </p>
+            <p id="texto-error">Por favor verifica tu correo y contraseña.</p>
+            <div class="alerta-botones">
+              <button type="button" id="boton-descartar" class="boton-texto">Descartar</button>
+              <button type="button" id="boton-reintentar" class="boton-rojo">Reintentar</button>
+            </div>
+          </div>
+
+          <button type="submit" class="boton-principal">
+            Iniciar sesión <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+
+          <!-- Este botón es solo de diseño, no tiene funcionalidad -->
+          <button type="button" class="boton-secundario">
+            <span class="material-symbols-outlined">key</span> Acceder con llave de seguridad física
+          </button>
+        </form>
+
+        <div class="pie-tarjeta">
+          <a href="index.html" class="texto-azul">← Regresar al catálogo de la tienda</a>
+          <span>🔒 Cifrado SSL activo</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="derechos">© 2024 VINYL STORE • Todos los derechos reservados.</p>
+  </main>
+
+ 
+  <script src="js/sesion.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
