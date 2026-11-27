@@ -45,8 +45,8 @@ formulario.addEventListener("submit", async function (evento) {
 
  
   try {
-    // Pedimos a JSON Server los usuarios que tengan ese correo
-    const respuesta = await fetch(API_URL + "/usuarios?correo=" + correo);
+   
+    const respuesta = await fetch(API_URL + "/usuario-admin?correo=" + correo);
     const usuarios = await respuesta.json(); 
 
     

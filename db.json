@@ -1,10 +1,114 @@
 {
-  "usuarios": [
+  "vinyl": [
     {
-      "id": "1",
-      "nombre": "Curador",
-      "correo": "curador@vinylstore.com",
-      "password": "vinilo123"
+      "id": 1,
+      "portada": null,
+      "titulo_album": "Kind of Blue",
+      "sello_catalogo": "Columbia Master CS 8163",
+      "artista": "Miles Davis",
+      "genero": "Jazz Modal",
+      "prensaje": "180g Audiophile",
+      "ano": 1959,
+      "precio": 38.0,
+      "stock_uds": 14
+    },
+    {
+      "id": 2,
+      "portada": null,
+      "titulo_album": "Abbey Road",
+      "sello_catalogo": "Apple Records PCS 7088",
+      "artista": "The Beatles",
+      "genero": "Rock Clásico",
+      "prensaje": "UK Gatefold",
+      "ano": 1969,
+      "precio": 42.5,
+      "stock_uds": 8
+    },
+    {
+      "id": 3,
+      "portada": null,
+      "titulo_album": "Random Access Memories",
+      "sello_catalogo": "Columbia 88883716861",
+      "artista": "Daft Punk",
+      "genero": "Nu-Disco",
+      "prensaje": "Doble LP 180g",
+      "ano": 2013,
+      "precio": 49.0,
+      "stock_uds": 22
+    },
+    {
+      "id": 4,
+      "portada": null,
+      "titulo_album": "What's Going On",
+      "sello_catalogo": "Tamla TS-310",
+      "artista": "Marvin Gaye",
+      "genero": "Soul",
+      "prensaje": "Original Master",
+      "ano": 1971,
+      "precio": 36.0,
+      "stock_uds": 5
+    },
+    {
+      "id": 5,
+      "portada": null,
+      "titulo_album": "The Dark Side of the Moon",
+      "sello_catalogo": "Harvest SHVL 804",
+      "artista": "Pink Floyd",
+      "genero": "Rock Prog",
+      "prensaje": "Audiophile Cut",
+      "ano": 1973,
+      "precio": 45.0,
+      "stock_uds": 11
+    },
+    {
+      "id": 6,
+      "portada": null,
+      "titulo_album": "A Love Supreme",
+      "sello_catalogo": "Impulse! AS-77",
+      "artista": "John Coltrane",
+      "genero": "Jazz Modal",
+      "prensaje": "180g Prensaje Original",
+      "ano": 1965,
+      "precio": 44.0,
+      "stock_uds": 7
+    },
+    {
+      "id": 7,
+      "portada": null,
+      "titulo_album": "Thriller",
+      "sello_catalogo": "Epic Records PCS 7088",
+      "artista": "Michael Jackson",
+      "genero": "Pop Clásico",
+      "prensaje": "UK Gatefold",
+      "ano": 1982,
+      "precio": 42.5,
+      "stock_uds": 8
+    },
+    {
+      "id": 8,
+      "portada": null,
+      "titulo_album": "Bad",
+      "sello_catalogo": "Epic Records OE 40600",
+      "artista": "Michael Jackson",
+      "genero": "Pop",
+      "prensaje": "Original Master",
+      "ano": 1987,
+      "precio": 40.0,
+      "stock_uds": 9
+    }
+  ],
+  "usuario-admin": [
+    {
+      "id": 1,
+      "nombre": "Jose",
+      "correo": "admin@vinyl.com",
+      "password": "123456"
+    },
+    {
+      "id": 2,
+      "nombre": "Alexa",
+      "correo": "alexa@vinyl.com",
+      "password": "654321"
     }
   ]
 }
