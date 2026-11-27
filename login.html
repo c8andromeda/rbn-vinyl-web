@@ -2,121 +2,146 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  
+  <!-- Esta línea hace que la página se adapte al celular (responsive) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VINYL STORE - Inicio de sesión</title>
 
-  
+  <!-- Bootstrap (la misma versión que usa el index.html del equipo) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <!-- Fuentes de Google: Playfair Display (títulos) y Plus Jakarta Sans (texto) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
- 
+  <!-- Íconos de Google (se usan escribiendo el nombre del ícono, ej: "mail") -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
-
+  <!-- Nuestro CSS va de último para poder cambiar los colores de Bootstrap -->
   <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
 
-  
-  <header class="barra-superior">
-    <a href="index.html" class="enlace-volver">
+  <!-- Barra de arriba -->
+  <header class="d-flex justify-content-between align-items-center px-3 px-md-5 py-3">
+    <a href="index.html" class="enlace-volver d-flex align-items-center gap-1">
       <span class="material-symbols-outlined">arrow_back</span> Regresar a la tienda
     </a>
-    <div class="marca solo-escritorio"><span class="disco-mini"></span> VINYL STORE</div>
-    <span class="chip solo-movil">● TERMINAL SEGURA</span>
+    <!-- d-none d-md-flex: escondido en celular, visible en computador -->
+    <div class="marca d-none d-md-flex align-items-center gap-2">
+      <span class="disco disco-mini"></span> VINYL STORE
+    </div>
+    <!-- d-md-none: visible en celular, escondido en computador -->
+    <span class="chip d-md-none">● TERMINAL SEGURA</span>
   </header>
 
-  <main class="contenedor">
+  <main class="container contenedor pb-4">
 
     <!-- Encabezado que solo se ve en el celular -->
-    <div class="encabezado-movil solo-movil">
-      <div class="disco-grande"></div>
-      <p class="etiqueta-azul">ARCHIVOS &amp; CURADURÍA</p>
-      <h2 class="nombre-tienda">VINYL STORE</h2>
-      <p class="texto-gris">Gabinete de control analógico • Edición 2024</p>
+    <div class="text-center mb-3 d-md-none">
+      <div class="disco disco-grande mx-auto mb-3"></div>
+      <p class="texto-azul letras-separadas mb-0">ARCHIVOS &amp; CURADURÍA</p>
+      <h2 class="titulo">VINYL STORE</h2>
+      <p class="text-secondary">Gabinete de control analógico • Edición 2024</p>
     </div>
 
-    <section class="tarjeta">
+    <!-- row g-0: una fila de Bootstrap sin espacio entre columnas -->
+    <section class="row g-0 bg-white rounded-4 shadow overflow-hidden tarjeta">
 
-      
-      <aside class="panel-oscuro solo-escritorio">
-        <div class="fila-superior">
+      <!-- Columna negra (izquierda): 5 de 12 partes, solo en computador -->
+      <aside class="col-md-5 d-none d-md-block panel-oscuro text-white p-4">
+        <div class="d-flex justify-content-between pequeno">
           <span class="texto-azul">● AUDIO FIDELITY MASTER</span>
           <span>33 ⅓ RPM CALIBRADO</span>
         </div>
-        <div class="disco-mini grande"></div>
-        <p class="texto-pequeno">TERMINAL ARCHIVAL</p>
-        <h2>Matriz de Prensa &amp; Catálogo</h2>
-        <img src="img/tocadiscos.jpg" alt="Tocadiscos con un vinilo azul" class="foto">
-        <p class="cita">Gabinete de control analógico • Edición 2024. Presentando el patrimonio sonoro con rigor técnico y pasión acústica.</p>
+        <div class="disco disco-mediano my-4"></div>
+        <p class="pequeno mb-1">TERMINAL ARCHIVAL</p>
+        <h2 class="titulo mb-4">Matriz de Prensa &amp; Catálogo</h2>
+        <!-- img-fluid: la imagen se ajusta al ancho de la columna -->
+        <img src="img/tocadiscos.jpg" alt="Tocadiscos con un vinilo azul" class="img-fluid rounded-3 mb-4">
+        <p class="fst-italic text-white-50 small">Gabinete de control analógico • Edición 2024. Presentando el patrimonio sonoro con rigor técnico y pasión acústica.</p>
       </aside>
 
-      <!-- Panel del formulario (derecha) -->
-      <div class="panel-formulario">
-        <span class="chip solo-escritorio">● ARCHIVOS &amp; CURADURÍA</span>
-        <h1>Bienvenido de nuevo</h1>
-        <p class="texto-gris">Accede al panel de administración de tu tienda</p>
+      <!-- Columna del formulario (derecha): 7 de 12 partes en computador, todo el ancho en celular -->
+      <div class="col-md-7 p-4 p-md-5 text-center text-md-start">
+        <span class="chip d-none d-md-inline-block">● ARCHIVOS &amp; CURADURÍA</span>
+        <h1 class="titulo mt-2">Bienvenido de nuevo</h1>
+        <p class="text-secondary">Accede al panel de administración de tu tienda</p>
 
-        <div class="aviso">
+        <div class="d-flex gap-2 fondo-crema rounded-2 p-2 small text-start mb-3">
           <span class="material-symbols-outlined">lock</span>
-          <p><strong>ACCESO RESTRINGIDO</strong><br>
+          <p class="mb-0"><strong>ACCESO RESTRINGIDO</strong><br>
           Acceso exclusivo para administradores y curadores de VINYL STORE.</p>
         </div>
 
-        
-        <form id="formulario-login" novalidate>
+        <!-- novalidate: desactiva la validación del navegador porque la hacemos nosotros en JavaScript -->
+        <form id="formulario-login" class="text-start" novalidate>
 
-          <label for="correo">Correo electrónico <span class="texto-azul">Requerido</span></label>
-          <div class="campo">
-            <span class="material-symbols-outlined">mail</span>
-            <input type="email" id="correo" placeholder="curador@vinylstore.com">
-          </div>
-
-          <label for="password">Contraseña <span class="texto-azul">¿Olvidé mi contraseña?</span></label>
-          <div class="campo">
-            <span class="material-symbols-outlined">lock</span>
-            <input type="password" id="password" placeholder="••••••••">
-           
-            <button type="button" id="boton-ojo" class="boton-ojo">
-              <span class="material-symbols-outlined">visibility</span>
-            </button>
-          </div>
-
-          <label class="recordar">
-            <input type="checkbox" id="recordar"> Mantener sesión iniciada
-          </label>
-
-          <!-- Mensaje de error: empieza oculto y JavaScript lo muestra cuando algo falla -->
-          <div id="mensaje-error" class="alerta oculto">
-            <p class="alerta-titulo">
-              <span class="material-symbols-outlined">error</span> Credenciales incorrectas
-            </p>
-            <p id="texto-error">Por favor verifica tu correo y contraseña.</p>
-            <div class="alerta-botones">
-              <button type="button" id="boton-descartar" class="boton-texto">Descartar</button>
-              <button type="button" id="boton-reintentar" class="boton-rojo">Reintentar</button>
+          <!-- mb-3: margen abajo -->
+          <div class="mb-3">
+            <label for="correo" class="form-label fw-semibold d-flex justify-content-between">
+              Correo electrónico <span class="texto-azul small">Requerido</span>
+            </label>
+            <!-- input-group: junta el ícono y el input en una sola caja -->
+            <div class="input-group">
+              <span class="input-group-text"><span class="material-symbols-outlined">mail</span></span>
+              <input type="email" id="correo" class="form-control" placeholder="curador@vinylstore.com">
             </div>
           </div>
 
-          <button type="submit" class="boton-principal">
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold d-flex justify-content-between">
+              Contraseña <span class="texto-azul small">¿Olvidé mi contraseña?</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><span class="material-symbols-outlined">lock</span></span>
+              <input type="password" id="password" class="form-control" placeholder="••••••••">
+              <!-- Botón del ojito para mostrar u ocultar la contraseña -->
+              <button type="button" id="boton-ojo" class="input-group-text">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- form-check: el estilo de Bootstrap para casillas -->
+          <div class="form-check mb-3">
+            <input type="checkbox" id="recordar" class="form-check-input">
+            <label for="recordar" class="form-check-label small">Mantener sesión iniciada</label>
+          </div>
+
+          <!-- Mensaje de error: alert-danger es la alerta roja de Bootstrap.
+               d-none lo esconde; JavaScript le quita d-none cuando hay un error -->
+          <div id="mensaje-error" class="alert alert-danger d-none">
+            <p class="fw-semibold d-flex align-items-center gap-2 mb-1">
+              <span class="material-symbols-outlined">error</span> Credenciales incorrectas
+            </p>
+            <p id="texto-error" class="small mb-2">Por favor verifica tu correo y contraseña.</p>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" id="boton-descartar" class="btn btn-sm btn-link text-danger text-decoration-none">Descartar</button>
+              <button type="button" id="boton-reintentar" class="btn btn-sm btn-danger">Reintentar</button>
+            </div>
+          </div>
+
+          <!-- btn: botón de Bootstrap. w-100: ocupa todo el ancho. boton-principal: nuestro azul -->
+          <button type="submit" class="btn boton-principal w-100 py-3 fw-bold d-flex justify-content-center align-items-center gap-2">
             Iniciar sesión <span class="material-symbols-outlined">arrow_forward</span>
           </button>
 
           <!-- Este botón es solo de diseño, no tiene funcionalidad -->
-          <button type="button" class="boton-secundario">
+          <button type="button" class="btn fondo-crema w-100 py-3 fw-bold mt-2 d-flex justify-content-center align-items-center gap-2">
             <span class="material-symbols-outlined">key</span> Acceder con llave de seguridad física
           </button>
         </form>
 
-        <div class="pie-tarjeta">
+        <!-- flex-column en celular (uno debajo del otro), flex-md-row en computador (uno al lado del otro) -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mt-4 small text-secondary">
           <a href="index.html" class="texto-azul">← Regresar al catálogo de la tienda</a>
-          <span>🔒 Cifrado SSL activo</span>
+          <span class="d-flex align-items-center gap-1">
+            <span class="material-symbols-outlined">lock</span> Cifrado SSL activo
+          </span>
         </div>
       </div>
     </section>
 
-    <p class="derechos">© 2024 VINYL STORE • Todos los derechos reservados.</p>
+    <p class="text-center text-secondary small mt-3">© 2024 VINYL STORE • Todos los derechos reservados.</p>
   </main>
 
- 
+  <!-- Primero sesion.js (las funciones) y después login.js (que las usa) -->
   <script src="js/sesion.js"></script>
   <script src="js/login.js"></script>
 </body>
