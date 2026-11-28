@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const PANEL_API_URL = typeof API_URL !== "undefined" ? API_URL : "http://localhost:3000";
 
 const requestJson = async (url, options = {}) => {
   const response = await fetch(url, options);
@@ -10,7 +10,7 @@ const requestJson = async (url, options = {}) => {
 
 // ===================== VINILOS =====================
 const addVinyl = async (vinyl) => {
-  return await requestJson(`${API_URL}/vinyl`, {
+  return await requestJson(`${PANEL_API_URL}/vinyl`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -20,18 +20,18 @@ const addVinyl = async (vinyl) => {
 };
 
 const getVynil = async (idVinyl) => {
-  return await requestJson(`${API_URL}/vinyl/${encodeURIComponent(idVinyl)}`);
+  return await requestJson(`${PANEL_API_URL}/vinyl/${encodeURIComponent(idVinyl)}`);
 };
 
 const getVynils = async () => {
-  return await requestJson(`${API_URL}/vinyl`);
+  return await requestJson(`${PANEL_API_URL}/vinyl`);
 };
 
 // const result = await getVynil(3);
 // console.log(result);
 
 const putVinyl = async (id, body) => {
-  return await requestJson(`${API_URL}/vinyl/${encodeURIComponent(id)}`, {
+  return await requestJson(`${PANEL_API_URL}/vinyl/${encodeURIComponent(id)}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -41,7 +41,7 @@ const putVinyl = async (id, body) => {
 };
 
 const patchVynil = async (id, campo) => {
-  return await requestJson(`${API_URL}/vinyl/${encodeURIComponent(id)}`, {
+  return await requestJson(`${PANEL_API_URL}/vinyl/${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -51,7 +51,7 @@ const patchVynil = async (id, campo) => {
 };
 
 const deleteVinyl = async (idVinyl) => {
-  await requestJson(`${API_URL}/vinyl/${encodeURIComponent(idVinyl)}`, {
+  await requestJson(`${PANEL_API_URL}/vinyl/${encodeURIComponent(idVinyl)}`, {
     method: "DELETE",
   });
   return { msg: "Vinilo eliminado" };
@@ -61,7 +61,7 @@ const deleteVinyl = async (idVinyl) => {
 
 // POST - Crear usuario administrador
 const addUserAdmin = async (user) => {
-  return await requestJson(`${API_URL}/usuario-admin`, {
+  return await requestJson(`${PANEL_API_URL}/usuario-admin`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -72,12 +72,12 @@ const addUserAdmin = async (user) => {
 
 // GET - Consultar usuario administrador por ID
 const getUserAdmin = async (id) => {
-  return await requestJson(`${API_URL}/usuario-admin/${encodeURIComponent(id)}`);
+  return await requestJson(`${PANEL_API_URL}/usuario-admin/${encodeURIComponent(id)}`);
 };
 
 // PUT - Reemplazar usuario administrador
 const putUserAdmin = async (id, body) => {
-  return await requestJson(`${API_URL}/usuario-admin/${encodeURIComponent(id)}`, {
+  return await requestJson(`${PANEL_API_URL}/usuario-admin/${encodeURIComponent(id)}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -88,7 +88,7 @@ const putUserAdmin = async (id, body) => {
 
 // PATCH - Modificar parcialmente usuario administrador
 const patchUserAdmin = async (id, campo) => {
-  return await requestJson(`${API_URL}/usuario-admin/${encodeURIComponent(id)}`, {
+  return await requestJson(`${PANEL_API_URL}/usuario-admin/${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -99,7 +99,7 @@ const patchUserAdmin = async (id, campo) => {
 
 // DELETE - Eliminar usuario administrador
 const deleteUserAdmin = async (id) => {
-  await requestJson(`${API_URL}/usuario-admin/${encodeURIComponent(id)}`, {
+  await requestJson(`${PANEL_API_URL}/usuario-admin/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 
@@ -337,4 +337,22 @@ tableInventary.addEventListener("click", async (e) => {
 });
 
 // ===================== INICIO =====================
+if (typeof protegerPagina === "function") {
+  protegerPagina();
+}
+
+const sesionActual = typeof obtenerSesion === "function" ? obtenerSesion() : null;
+const adminUserName = document.getElementById("admin-user-name");
+if (adminUserName && sesionActual?.nombre) {
+  adminUserName.innerHTML = `<i class="fa-regular fa-user"></i> ${limpiar(sesionActual.nombre)}`;
+}
+
+const btnLogout = document.getElementById("btn-logout");
+if (btnLogout && typeof cerrarSesion === "function") {
+  btnLogout.addEventListener("click", (e) => {
+    e.preventDefault();
+    cerrarSesion();
+  });
+}
+
 showInventary();

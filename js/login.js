@@ -3,7 +3,7 @@
 
 
 if (obtenerSesion() !== null) {
-  window.location.href = "panel.html";
+  window.location.href = "pages/panelAdmin.html";
 }
 
 // Traemos los elementos del HTML que vamos a usar
@@ -46,7 +46,9 @@ formulario.addEventListener("submit", async function (evento) {
  
   try {
    
-    const respuesta = await fetch(API_URL + "/usuario-admin?correo=" + correo);
+    const respuesta = await fetch(
+      API_URL + "/usuario-admin?correo=" + encodeURIComponent(correo)
+    );
     const usuarios = await respuesta.json(); 
 
     
@@ -65,7 +67,7 @@ formulario.addEventListener("submit", async function (evento) {
 
     
     guardarSesion(usuario, checkRecordar.checked);
-    window.location.href = "panel.html";
+    window.location.href = "pages/panelAdmin.html";
 
   } catch (error) {
     mostrarError("No se pudo conectar con el servidor. Intenta más tarde.");

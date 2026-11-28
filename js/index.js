@@ -51,7 +51,7 @@ function renderCatalog() {
 
         const decade = `${Math.floor(record.ano / 10) * 10}s`;
 
-        const format = record.prensaje.toLowerCase().includes("doble")
+        const format = (record.prensaje || "").toLowerCase().includes("doble")
             ? "double"
             : "single";
 
@@ -141,8 +141,8 @@ function renderCatalog() {
 
                 <button
                     type="button"
-                    class="rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-primary sans"
-                    onclick="showRecord(${record.id})"
+                    class="view-record-btn rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-primary sans"
+                    data-id="${record.id}"
                 >
                     Ver disco →
                 </button>
@@ -161,7 +161,7 @@ function renderCatalog() {
 
 function showRecord(id) {
 
-    const record = vinylRecords.find(item => item.id === id);
+    const record = vinylRecords.find(item => String(item.id) === String(id));
 
     if (!record) return;
 
@@ -251,6 +251,20 @@ if (newsletterForm) {
             "¡Gracias! Tu correo fue registrado en esta demostración.";
 
         event.target.reset();
+
+    });
+
+}
+
+if (catalogGrid) {
+
+    catalogGrid.addEventListener("click", event => {
+
+        const button = event.target.closest(".view-record-btn");
+
+        if (!button) return;
+
+        showRecord(button.dataset.id);
 
     });
 
