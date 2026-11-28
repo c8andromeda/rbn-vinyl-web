@@ -1,22 +1,414 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio</title>
-    <link rel="stylesheet" href="./css/estilos.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <title>Vinyl Store | Inicio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-primary: #0284C7;
+            --color-secondary: #1A1A1A;
+            --color-tertiary: #38BDF8;
+            --color-neutral: #F6F3EE;
+        }
+    </style>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
 
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .sans {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .album-cover {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        .catalog-card {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .09);
+        }
+    </style>
 </head>
 
-<body>
-    
+<body class="bg-neutral text-[#1A1A1A]">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-        crossorigin="anonymous"></script>
+    <header
+        class="sticky top-0 z-50 w-full border-b border-black/5 bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl sans">
+        <div class="mx-auto flex min-h-16 max-w-[1500px] items-center justify-between gap-5 px-4 py-3 lg:px-8">
+            <a href="#inicio" class="flex shrink-0 items-center gap-3">
+                <div
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-secondary shadow-inner ring-1 ring-gray-300">
+                    <div class="flex h-5 w-5 items-center justify-center rounded-full border border-gray-500/60">
+                        <div
+                            class="flex h-2.5 w-2.5 items-center justify-center rounded-full bg-tertiary shadow-[0_0_6px_rgba(56,189,248,0.7)]">
+                            <div class="h-1 w-1 rounded-full bg-white"></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="block text-lg font-bold tracking-tight uppercase">VINYL STORE</span>
+                    <span class="block text-[10px] font-semibold tracking-[.2em] text-primary uppercase">Tienda
+                        audiófila</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:block">
+                <ul class="flex gap-6 text-sm text-gray-600">
+                    <li><a class="font-semibold text-primary" href="#inicio">Inicio</a></li>
+                    <li><a class="transition hover:text-primary" href="#catalogo">Catálogo</a></li>
+                    <li><a class="transition hover:text-primary" href="#nosotros">Nosotros</a></li>
+                    <li><a class="transition hover:text-primary" href="#sala">Sala de Audición</a></li>
+                </ul>
+            </nav>
+
+            <div class="hidden max-w-sm flex-1 xl:block">
+                <label class="relative block">
+                    <svg class="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" viewBox="0 0 24 24"
+                        fill="currentColor" aria-hidden="true">
+                        <path
+                            d="m19.6 21-6.3-6.3q-.75.6-1.725.95T9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l6.3 6.3zM9.5 14q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14" />
+                    </svg>
+                    <input id="searchInput" type="search" placeholder="Buscar prensajes, artistas, sellos..."
+                        class="w-full rounded-lg bg-neutral py-2 pl-10 pr-4 text-sm outline-none ring-primary/30 transition focus:ring-2">
+                </label>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-3">
+                <button aria-label="Carrito de compras" class="rounded-lg p-2 transition hover:bg-neutral">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M6 22q-.825 0-1.412-.587T4 20V8q0-.825.588-1.412T6 6h2q0-1.65 1.175-2.825T12 2t2.825 1.175T16 6h2q.825 0 1.413.588T20 8v12q0 .825-.587 1.413T18 22zm4-16h4q0-.825-.587-1.412T12 4t-1.412.588T10 6" />
+                    </svg>
+                </button>
+                <button
+                    class="hidden items-center gap-2 rounded-lg bg-secondary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary sm:flex">
+                    <svg class="h-5 w-5 text-tertiary" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22q-3.475-.875-5.738-3.988T4 11.1V5l8-3l8 3v6.1q0 3.8-2.262 6.913T12 22" />
+                    </svg>
+                    Acceso Curador / Admin
+                </button>
+                <button aria-label="Mi cuenta"
+                    class="rounded-full bg-primary p-2 text-white transition hover:bg-sky-700">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 12q-1.65 0-2.825-1.175T8 8t1.175-2.825T12 4t2.825 1.175T16 8t-1.175 2.825T12 12m-8 8v-2.8q0-.85.438-1.562T5.6 14.55q1.55-.775 3.15-1.162T12 13t3.25.388t3.15 1.162q.725.375 1.163 1.088T20 17.2V20z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio"
+            class="mx-auto grid max-w-[1500px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:px-10 lg:py-24">
+            <div class="flex flex-col gap-6">
+                <div
+                    class="flex max-w-fit flex-wrap items-center gap-2 rounded-lg bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-primary shadow-sm sans">
+                    <span class="h-2.5 w-2.5 rounded-full bg-primary"></span> 180G Audiófilo
+                    <span class="h-1.5 w-1.5 rounded-full bg-primary"></span> Prensajes originales
+                    <span class="h-1.5 w-1.5 rounded-full bg-primary"></span> 100% Analógico
+                </div>
+                <h1 class="max-w-2xl text-5xl leading-[1.08] tracking-tight sm:text-6xl xl:text-7xl">
+                    La música se siente <span class="font-normal italic text-primary">mejor</span> en vinilo
+                </h1>
+                <p class="sans max-w-xl text-base leading-7 text-gray-600">
+                    Una colección rigurosamente curada de primeras ediciones, matrices analógicas originales y prensajes
+                    pesados de 180 gramos. Redescubre el calor armónico, la espacialidad y la pureza sonora que los
+                    algoritmos comprimieron.
+                </p>
+                <div class="flex max-w-xl flex-col gap-3 sm:flex-row">
+                    <a href="#catalogo"
+                        class="inline-flex items-center justify-center gap-3 rounded-lg bg-primary px-5 py-4 text-sm font-semibold text-white transition hover:bg-sky-700 sans">
+                        Explorar catálogo <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#sala"
+                        class="inline-flex items-center justify-center gap-3 rounded-lg bg-white px-5 py-4 text-sm font-semibold text-secondary shadow-sm transition hover:bg-gray-100 sans">
+                        <span class="text-xl text-primary">▷</span> Escuchar muestras (Kind of Blue)
+                    </a>
+                </div>
+                <div class="grid max-w-3xl grid-cols-1 gap-5 border-t border-black/10 pt-6 sm:grid-cols-3">
+                    <div class="flex items-center gap-3">
+                        <p class="text-2xl">180g</p>
+                        <p class="sans text-xs text-gray-500">Cera Virgen<span class="block">Prensado AAA</span></p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <p class="text-2xl">0.02%</p>
+                        <p class="sans text-xs text-gray-500">Wow &amp; Flutter<span class="block">Tolerancia
+                                Cero</span></p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <p class="text-2xl">5★</p>
+                        <p class="sans text-xs text-gray-500">Puntuación<span class="block">Discogs &amp; TAS</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mx-auto w-full max-w-[520px] rounded-2xl bg-[#FFFCF8] p-5 shadow-xl sm:p-7">
+                <div class="flex items-center justify-between gap-2 sans">
+                    <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-primary"></span><span
+                            class="text-[10px] font-bold uppercase tracking-wider">Turntable Deck A-1</span></div>
+                    <div class="flex gap-2 text-[9px] font-bold"><span class="rounded bg-[#F0EEEA] px-2 py-1">33 ⅓
+                            RPM</span><span class="rounded bg-sky-100 px-2 py-1 text-primary">DIRECT DRIVE</span></div>
+                </div>
+                <div class="relative flex items-center justify-center py-8">
+                    <div
+                        class="relative flex h-64 w-64 items-center justify-center rounded-full bg-[#E3E1DD] shadow-[inset_0_2px_8px_rgba(0,0,0,.12),0_8px_20px_rgba(0,0,0,.10)] sm:h-80 sm:w-80">
+                        <div id="heroVinylDisc"
+                            class="relative flex h-[88%] w-[88%] items-center justify-center rounded-full bg-[#1B1B1B] shadow-2xl transition-transform duration-700">
+                            <div
+                                class="absolute inset-2 rounded-full opacity-40 [background:repeating-radial-gradient(circle,#454545_0px,#242424_2px,#111_4px)]">
+                            </div>
+                            <div
+                                class="relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-primary p-2 text-center text-white shadow-md">
+                                <span class="text-[8px] font-bold tracking-widest text-sky-100">COLUMBIA 6-EYE</span>
+                                <span class="mt-1 text-[11px] font-bold leading-tight">KIND OF BLUE</span>
+                                <span class="text-[9px]">Miles Davis</span>
+                                <span class="mt-1 h-3 w-3 rounded-full bg-[#FFFCF8]"></span>
+                            </div>
+                        </div>
+                        <div class="absolute -right-2 top-5 z-20 flex h-36 w-12 flex-col items-center">
+                            <div class="h-5 w-5 rounded-full bg-[#C9C7C3] shadow"></div>
+                            <div class="h-24 w-1.5 -rotate-12 rounded-full bg-[#A9A7A3]"></div>
+                            <div class="-mt-1 -ml-3 h-4 w-3 rounded-sm bg-secondary"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-[#F3F0EB] p-3 shadow-inner sans">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-lg text-tertiary">
+                            ♫</div>
+                        <div>
+                            <p class="text-xs font-semibold">So What • Track 01</p>
+                            <p class="text-[10px] text-gray-500">Master Tape Transferred @ 192kHz/24bit</p>
+                        </div>
+                    </div>
+                    <div class="flex h-7 items-end gap-1" aria-hidden="true"><i
+                            class="h-3 w-1 rounded bg-primary"></i><i class="h-5 w-1 rounded bg-primary"></i><i
+                            class="h-2 w-1 rounded bg-tertiary"></i><i class="h-6 w-1 rounded bg-primary"></i><i
+                            class="h-4 w-1 rounded bg-sky-800"></i><i class="h-2 w-1 rounded bg-primary"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sticky top-16 z-30 border-y border-black/5 bg-white/95 py-4 shadow-sm backdrop-blur sans">
+            <div
+                class="mx-auto flex max-w-[1500px] flex-col gap-4 px-4 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+                <div class="flex gap-2 overflow-x-auto pb-1">
+                    <button class="genre-chip shrink-0 rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white"
+                        data-genre="todos">Todos los géneros</button>
+                    <button class="genre-chip shrink-0 rounded-lg bg-[#eee9df] px-4 py-2 text-sm hover:bg-[#e4ded2]"
+                        data-genre="jazz">Jazz Modal</button>
+                    <button class="genre-chip shrink-0 rounded-lg bg-[#eee9df] px-4 py-2 text-sm hover:bg-[#e4ded2]"
+                        data-genre="rock">Rock Clásico</button>
+                    <button class="genre-chip shrink-0 rounded-lg bg-[#eee9df] px-4 py-2 text-sm hover:bg-[#e4ded2]"
+                        data-genre="electronica">Electrónica &amp; Synth</button>
+                    <button class="genre-chip shrink-0 rounded-lg bg-[#eee9df] px-4 py-2 text-sm hover:bg-[#e4ded2]"
+                        data-genre="soul">Soul &amp; Funk</button>
+                    <button class="genre-chip shrink-0 rounded-lg bg-[#eee9df] px-4 py-2 text-sm hover:bg-[#e4ded2]"
+                        data-genre="bossa">Bossa Nova</button>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <label class="flex items-center gap-2 rounded-lg bg-[#f5f2ec] px-3 py-2 text-sm">
+                        <span class="text-primary">▦</span>
+                        <select id="decadeFilter" class="cursor-pointer bg-transparent text-xs outline-none">
+                            <option value="all">Todas las décadas</option>
+                            <option value="60s">1960s</option>
+                            <option value="70s">1970s</option>
+                            <option value="80s">1980s</option>
+                            <option value="90s">1990s</option>
+                            <option value="2000s">2000s+</option>
+                        </select>
+                    </label>
+                    <label class="flex items-center gap-2 rounded-lg bg-[#f5f2ec] px-3 py-2 text-sm">
+                        <span class="text-primary">◉</span>
+                        <select id="formatFilter" class="cursor-pointer bg-transparent text-xs outline-none">
+                            <option value="all">Todos los formatos</option>
+                            <option value="single">LP Sencillo</option>
+                            <option value="double">Doble LP 180g</option>
+                            <option value="boxset">Box Set Audiophile</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo" class="mx-auto max-w-[1500px] px-5 py-14 lg:px-10 lg:py-20">
+            <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                <div>
+                    <p class="sans mb-2 text-[10px] font-bold uppercase tracking-[.18em] text-primary">Catálogo
+                        seleccionado</p>
+                    <h2 class="text-3xl tracking-tight sm:text-4xl">Discos Esenciales en Cera Virgen</h2>
+                </div>
+                <p class="sans max-w-md text-sm leading-6 text-gray-600">Cada ejemplar es sometido a limpieza
+                    ultrasónica y archivado con fundas antiestáticas MoFi antes de su despacho.</p>
+            </div>
+
+            <div id="catalogGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            </div>
+            <p id="emptyMessage" class="hidden py-12 text-center text-sm text-gray-500 sans">No encontramos discos con
+                esos filtros.</p>
+        </section>
+
+        <section id="nosotros" class="border-y border-black/5 bg-white py-16 lg:py-20">
+            <div class="mx-auto max-w-[1500px] px-5 lg:px-10">
+                <div class="grid items-center gap-9 lg:grid-cols-2">
+                    <div>
+                        <p class="sans mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-primary">El manifiesto
+                            analógico</p>
+                        <h2 class="max-w-xl text-4xl leading-tight sm:text-5xl">La magia irreversible del <span
+                                class="italic text-primary">surco físico.</span></h2>
+                        <p class="sans mt-5 max-w-xl text-sm leading-6 text-gray-600">En la era de la saturación efímera
+                            y los algoritmos que deciden por ti, sostenemos un disco de vinilo: un acto de resistencia
+                            cultural. Escuchar a 33⅓ revoluciones por minuto requiere un compromiso con el tiempo; sacar
+                            la carátula y llenar de discos, limpiar la superficie con terciopelo, posar la aguja y dejar
+                            que la música llene la habitación es una experiencia.</p>
+                        <p class="sans mt-3 max-w-xl text-sm leading-6 text-gray-600">No vendemos un archivo intangible.
+                            Preservamos testimonios mecánicos directos de las micrófonas de Rudy Van Gelder, Abbey Road
+                            y Sound City grabados en la pura eternidad.</p>
+                    </div>
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1200&q=85"
+                            alt="Aguja de tocadiscos sobre un disco de vinilo" class="h-64 w-full object-cover sm:h-80">
+                        <div
+                            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-6 pt-16 text-white">
+                            <p class="sans text-[10px] font-bold uppercase tracking-widest text-sky-300">Mastering
+                                Studio AAA</p>
+                            <h3 class="text-xl leading-tight">Corte a media velocidad desde cintas magnéticas originales
+                                de ¼ de pulgada.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid gap-4 md:grid-cols-3">
+                    <article class="rounded-xl border border-black/5 bg-[#FFFCF8] p-6 shadow-sm">
+                        <span
+                            class="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-sky-100 text-lg text-primary">▣</span>
+                        <h3 class="text-lg font-bold">+1,200 Títulos únicos en batea</h3>
+                        <p class="sans mt-2 text-xs leading-5 text-gray-500">Desde prensajes japoneses con Obi intacto
+                            hasta reediciones numeradas de Blue Note, Tone Poet y Mobile Fidelity Sound Lab.</p>
+                    </article>
+                    <article class="rounded-xl border border-black/5 bg-[#FFFCF8] p-6 shadow-sm">
+                        <span
+                            class="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-sky-100 text-lg text-primary">◉</span>
+                        <h3 class="text-lg font-bold">100% Verificación Goldmine</h3>
+                        <p class="sans mt-2 text-xs leading-5 text-gray-500">Cada surco es calibrado bajo microscopio
+                            óptico. Cero saltos sorpresa, tolerancia estricta en estado de funda y garantía de máxima
+                            calidad.</p>
+                    </article>
+                    <article class="rounded-xl border border-black/5 bg-[#FFFCF8] p-6 shadow-sm">
+                        <span
+                            class="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-sky-100 text-lg text-primary">☻</span>
+                        <h3 class="text-lg font-bold">4.9/5 Satisfacción audiófila</h3>
+                        <p class="sans mt-2 text-xs leading-5 text-gray-500">Más de 8,500 coleccionistas en todo el
+                            continente respaldan nuestros empaques premium con control de humedad y pruebas de escucha.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="sala" class="mx-auto max-w-[1500px] px-5 py-16 lg:px-10 lg:py-20">
+            <div class="relative overflow-hidden rounded-2xl bg-secondary shadow-xl">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85"
+                    alt="Interior cálido de una sala de escucha"
+                    class="absolute inset-0 h-full w-full object-cover opacity-40">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30"></div>
+                <div
+                    class="relative grid gap-8 p-7 text-white sm:p-10 lg:grid-cols-[1.4fr_.8fr] lg:items-center lg:p-14">
+                    <div>
+                        <span
+                            class="sans inline-flex rounded-full bg-primary px-3 py-1 text-[9px] font-bold uppercase tracking-widest">◎
+                            Experiencia inmersiva</span>
+                        <h2 class="mt-4 max-w-2xl text-3xl leading-tight sm:text-4xl">Visita nuestra tienda física &amp;
+                            Salón de Audición Privado.</h2>
+                        <p class="sans mt-3 max-w-xl text-sm leading-6 text-white/80">Reserva una cabina privada
+                            equipada con amplificación a bulbos McIntosh, tornamesas direct-drive Technics SL-1200G y
+                            monitores acústicos de campo cercano. Disfruta un espacio de especialidad mientras
+                            redescubres tus próximos joyas.</p>
+                        <div class="sans mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-white/80">
+                            <span>⌖ Distrito de Arte • 402 Estudio Sonoro, CDMX</span><span>◷ Martes a Domingo:
+                                11:00–20:30 hrs</span>
+                        </div>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-black/55 p-5 shadow-lg backdrop-blur-sm">
+                        <h3 class="text-sm font-bold">¿Deseas probar un prensaje antes de comprar?</h3>
+                        <p class="sans mt-2 text-xs leading-5 text-white/70">Nuestros curadores analógicos te prepararán
+                            la selección con la configuración que necesites.</p>
+                        <a href="mailto:reservas@vinylstore.com"
+                            class="sans mt-4 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-xs font-bold text-white transition hover:bg-sky-600">Reservar
+                            Cabina de Escucha <span>→</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-black/10 bg-white">
+        <div class="mx-auto grid max-w-[1500px] gap-9 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
+            <div>
+                <a href="#inicio" class="flex items-center gap-2 text-lg font-bold"><span
+                        class="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-xs text-tertiary">●</span>
+                    VINYL STORE</a>
+                <p class="sans mt-3 text-xs leading-5 text-gray-500">Santuario de alta fidelidad, prensajes audiófilos y
+                    archivo analógico curado para coleccionistas selectos. SONIDO PURO • MASTER ANALÓGICO.</p>
+            </div>
+            <div>
+                <h3 class="sans text-xs font-bold">Ubicación &amp; Horario</h3>
+                <ul class="sans mt-3 space-y-2 text-xs leading-5 text-gray-500">
+                    <li>⌖ Callejón del Vinilo 402, Colonia Roma Norte, CDMX</li>
+                    <li>◷ Martes a Domingo: 11:00 hrs – 20:30 hrs</li>
+                    <li>☎ +52 (55) 8422-1190</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="sans text-xs font-bold">Garantías Audiófilas</h3>
+                <ul class="sans mt-3 space-y-2 text-xs leading-5 text-gray-500">
+                    <li>✓ Inspección visual microscópica</li>
+                    <li>✓ Lavado ultrasónico antes del envío</li>
+                    <li>✓ Empaque antiestático y acolchado</li>
+                    <li>✓ Embalaje reforzado a prueba de esquinas</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="sans text-xs font-bold">Boletín de Lanzamientos</h3>
+                <p class="sans mt-3 text-xs leading-5 text-gray-500">Acceso prioritario a primeras prensas, ediciones
+                    limitadas y joyas premium.</p>
+                <form id="newsletterForm" class="mt-3 flex flex-col gap-2">
+                    <input type="email" required placeholder="tu-correo@audiófilo.com"
+                        class="sans rounded-md border border-gray-200 px-3 py-2 text-xs outline-none focus:border-primary">
+                    <button
+                        class="sans rounded-md bg-primary px-3 py-2 text-xs font-bold text-white transition hover:bg-sky-700">Suscribirme
+                        al Newsletter</button>
+                </form>
+                <p id="newsletterMessage" class="sans mt-2 text-xs text-primary" aria-live="polite"></p>
+            </div>
+        </div>
+        <div
+            class="sans mx-auto flex max-w-[1500px] flex-col gap-3 border-t border-black/5 px-5 py-5 text-[10px] text-gray-500 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+            <p>© 2025 VINYL STORE Studio &amp; Records. Todos los derechos reservados.</p>
+            <div class="flex gap-4"><a href="#" class="hover:text-primary">Políticas de Devolución</a><a href="#"
+                    class="hover:text-primary">Términos de Privacidad</a><a href="#" class="hover:text-primary">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+
 </body>
 
 </html>

@@ -1,114 +1,114 @@
 {
-  "vinyl": [
-    {
-      "id": 1,
-      "portada": null,
-      "titulo_album": "Kind of Blue",
-      "sello_catalogo": "Columbia Master CS 8163",
-      "artista": "Miles Davis",
-      "genero": "Jazz Modal",
-      "prensaje": "180g Audiophile",
-      "ano": 1959,
-      "precio": 38.0,
-      "stock_uds": 14
-    },
-    {
-      "id": 2,
-      "portada": null,
-      "titulo_album": "Abbey Road",
-      "sello_catalogo": "Apple Records PCS 7088",
-      "artista": "The Beatles",
-      "genero": "Rock Clásico",
-      "prensaje": "UK Gatefold",
-      "ano": 1969,
-      "precio": 42.5,
-      "stock_uds": 8
-    },
-    {
-      "id": 3,
-      "portada": null,
-      "titulo_album": "Random Access Memories",
-      "sello_catalogo": "Columbia 88883716861",
-      "artista": "Daft Punk",
-      "genero": "Nu-Disco",
-      "prensaje": "Doble LP 180g",
-      "ano": 2013,
-      "precio": 49.0,
-      "stock_uds": 22
-    },
-    {
-      "id": 4,
-      "portada": null,
-      "titulo_album": "What's Going On",
-      "sello_catalogo": "Tamla TS-310",
-      "artista": "Marvin Gaye",
-      "genero": "Soul",
-      "prensaje": "Original Master",
-      "ano": 1971,
-      "precio": 36.0,
-      "stock_uds": 5
-    },
-    {
-      "id": 5,
-      "portada": null,
-      "titulo_album": "The Dark Side of the Moon",
-      "sello_catalogo": "Harvest SHVL 804",
-      "artista": "Pink Floyd",
-      "genero": "Rock Prog",
-      "prensaje": "Audiophile Cut",
-      "ano": 1973,
-      "precio": 45.0,
-      "stock_uds": 11
-    },
-    {
-      "id": 6,
-      "portada": null,
-      "titulo_album": "A Love Supreme",
-      "sello_catalogo": "Impulse! AS-77",
-      "artista": "John Coltrane",
-      "genero": "Jazz Modal",
-      "prensaje": "180g Prensaje Original",
-      "ano": 1965,
-      "precio": 44.0,
-      "stock_uds": 7
-    },
-    {
-      "id": 7,
-      "portada": null,
-      "titulo_album": "Thriller",
-      "sello_catalogo": "Epic Records PCS 7088",
-      "artista": "Michael Jackson",
-      "genero": "Pop Clásico",
-      "prensaje": "UK Gatefold",
-      "ano": 1982,
-      "precio": 42.5,
-      "stock_uds": 8
-    },
-    {
-      "id": 8,
-      "portada": null,
-      "titulo_album": "Bad",
-      "sello_catalogo": "Epic Records OE 40600",
-      "artista": "Michael Jackson",
-      "genero": "Pop",
-      "prensaje": "Original Master",
-      "ano": 1987,
-      "precio": 40.0,
-      "stock_uds": 9
-    }
-  ],
-  "usuario-admin": [
-    {
-      "id": 1,
-      "nombre": "Jose",
-      "correo": "admin@vinyl.com",
-      "password": "123456"
-    },
-    {
-      "id": 2,
-      "nombre": "Alexa",
-      "correo": "alexa@vinyl.com",
-      "password": "654321"
-    }
-  ]
+    "vinyl": [
+        {
+            "id": 1,
+            "portada": "https://imgs.search.brave.com/D4KWMes8Sn3H5QykSPGIVMrN_Vcd217xuI9GD6IGEoo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NzFkUUtOMlVFZkwu/anBn",
+            "titulo_album": "Kind of Blue",
+            "sello_catalogo": "Columbia Master CS 8163",
+            "artista": "Miles Davis",
+            "genero": "Jazz Modal",
+            "prensaje": "180g Audiophile",
+            "ano": 1959,
+            "precio": 38.0,
+            "stock_uds": 14
+        },
+        {
+            "id": 2,
+            "portada": "https://imgs.search.brave.com/oHhGX8nPuHlbcgU0GS3QwjmJKuIuAYB3C-3aEfw5Uw4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/dGhlYmVhdGxlcy5j/b20vc2l0ZXMvZGVm/YXVsdC9maWxlcy9z/dHlsZXMvbWF4XzI2/MDB4MjYwMC9wdWJs/aWMvMjAyMS0wNi9B/YmJleSUyMFJvYWQu/anBnP2l0b2s9X0FH/bElUYzg",
+            "titulo_album": "Abbey Road",
+            "sello_catalogo": "Apple Records PCS 7088",
+            "artista": "The Beatles",
+            "genero": "Rock Clásico",
+            "prensaje": "UK Gatefold",
+            "ano": 1969,
+            "precio": 42.5,
+            "stock_uds": 8
+        },
+        {
+            "id": 3,
+            "portada": "https://imgs.search.brave.com/c8SiDRphSQe-X3ZyR4PodHJ0fr4c5C9K2Gh-ivSW98w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzYxSWEwN3dkWlFM/LmpwZw",
+            "titulo_album": "Random Access Memories",
+            "sello_catalogo": "Columbia 88883716861",
+            "artista": "Daft Punk",
+            "genero": "Nu-Disco",
+            "prensaje": "Doble LP 180g",
+            "ano": 2013,
+            "precio": 49.0,
+            "stock_uds": 22
+        },
+        {
+            "id": 4,
+            "portada": "https://imgs.search.brave.com/yR9Z_yeZikpnJzE3KLQuN5RZf5ivh2feO8DC7tLFcpU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudGhlLWluZGVw/ZW5kZW50LmNvbS8y/MDIxLzA1LzEyLzE3/LzcxRmNXRGhxQ3lM/Ll9BQ19TTDE0MDBf/LmpwZw",
+            "titulo_album": "What's Going On",
+            "sello_catalogo": "Tamla TS-310",
+            "artista": "Marvin Gaye",
+            "genero": "Soul",
+            "prensaje": "Original Master",
+            "ano": 1971,
+            "precio": 36.0,
+            "stock_uds": 5
+        },
+        {
+            "id": 5,
+            "portada": "https://imgs.search.brave.com/ojc1SNvDUD5w0dWXyZ8ATnb48qf2VfSjDPNTRUkqUsI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4t/cC5zbWVob3N0Lm5l/dC9zaXRlcy8zMmU5/MjBmNWIwN2Q0YWVk/YTkyZjQ0YzVjMTA4/NmJkNi93cC1jb250/ZW50L3VwbG9hZHMv/MjAyNS8wOS9QaW5r/LUZsb3lkX1RoZS1E/YXJrLVNpZGUtb2Yt/dGhlLU1vb24tNTAt/MS5qcGc",
+            "titulo_album": "The Dark Side of the Moon",
+            "sello_catalogo": "Harvest SHVL 804",
+            "artista": "Pink Floyd",
+            "genero": "Rock Prog",
+            "prensaje": "Audiophile Cut",
+            "ano": 1973,
+            "precio": 45.0,
+            "stock_uds": 11
+        },
+        {
+            "id": 6,
+            "portada": "https://imgs.search.brave.com/BE6l6RhJGtbHbfZLl25TrTB2GcVOjeZCaJlruvhmxdk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdG9y/ZS5qb2huY29sdHJh/bmUuY29tL2Nkbi9z/aG9wL2ZpbGVzL0pv/aG5Db2x0cmFuZV9N/b25vQ292ZXIuanBn/P3Y9MTc1Mjc4ODA3/NCZ3aWR0aD0xNDQ1",
+            "titulo_album": "A Love Supreme",
+            "sello_catalogo": "Impulse! AS-77",
+            "artista": "John Coltrane",
+            "genero": "Jazz Modal",
+            "prensaje": "180g Prensaje Original",
+            "ano": 1965,
+            "precio": 44.0,
+            "stock_uds": 7
+        },
+        {
+            "id": 7,
+            "portada": "https://imgs.search.brave.com/X1PV-lFThSSdzaUr-YxRb85wK_ASBjnI6ik15L6EC8I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9lbi90aHVtYi81/LzU1L01pY2hhZWxf/SmFja3Nvbl8tX1Ro/cmlsbGVyLnBuZy8y/NTBweC1NaWNoYWVs/X0phY2tzb25fLV9U/aHJpbGxlci5wbmc_/dXRtX3NvdXJjZT1l/bi53aWtpcGVkaWEu/b3JnJnV0bV9jYW1w/YWlnbj1wYXJzZXIm/dXRtX2NvbnRlbnQ9/dGh1bWJuYWls",
+            "titulo_album": "Thriller",
+            "sello_catalogo": "Epic Records PCS 7088",
+            "artista": "Michael Jackson",
+            "genero": "Pop Clásico",
+            "prensaje": "UK Gatefold",
+            "ano": 1982,
+            "precio": 42.5,
+            "stock_uds": 8
+        },
+        {
+            "id": 8,
+            "portada": "https://imgs.search.brave.com/u9SNPkh3oS7vV_RZhOw8VkciCw94wcTleOvS6BStVKE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Y2xhc3NpY3BvcG1h/Zy5jb20vd3AtY29u/dGVudC91cGxvYWRz/LzIwMjIvMTIvNzF1/bE5leWp4TkwuX0FD/X1NMMTUwMF8uanBn",
+            "titulo_album": "Bad",
+            "sello_catalogo": "Epic Records OE 40600",
+            "artista": "Michael Jackson",
+            "genero": "Pop",
+            "prensaje": "Original Master",
+            "ano": 1987,
+            "precio": 40.0,
+            "stock_uds": 9
+        }
+    ],
+    "usuario-admin": [
+        {
+            "id": 1,
+            "nombre": "Jose",
+            "correo": "admin@vinyl.com",
+            "password": "123456"
+        },
+        {
+            "id": 2,
+            "nombre": "Alexa",
+            "correo": "alexa@vinyl.com",
+            "password": "654321"
+        }
+    ]
 }
