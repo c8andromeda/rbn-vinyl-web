@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vinyl Store | Inicio</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style type="text/tailwindcss">
         @theme {
             --color-primary: #0284C7;
@@ -45,7 +46,6 @@
 
 <body class="bg-neutral text-[#1A1A1A]">
 
-    <!-- ENCABEZADO -->
     <header
         class="sticky top-0 z-50 w-full border-b border-black/5 bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl sans">
         <div class="mx-auto flex min-h-16 max-w-[1500px] items-center justify-between gap-5 px-4 py-3 lg:px-8">
@@ -113,7 +113,6 @@
     </header>
 
     <main>
-        <!-- HERO -->
         <section id="inicio"
             class="mx-auto grid max-w-[1500px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:px-10 lg:py-24">
             <div class="flex flex-col gap-6">
@@ -158,7 +157,6 @@
                 </div>
             </div>
 
-            <!-- TOCADISCOS ILUSTRATIVO -->
             <div class="mx-auto w-full max-w-[520px] rounded-2xl bg-[#FFFCF8] p-5 shadow-xl sm:p-7">
                 <div class="flex items-center justify-between gap-2 sans">
                     <div class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-primary"></span><span
@@ -207,7 +205,6 @@
             </div>
         </section>
 
-        <!-- FILTROS -->
         <section class="sticky top-16 z-30 border-y border-black/5 bg-white/95 py-4 shadow-sm backdrop-blur sans">
             <div
                 class="mx-auto flex max-w-[1500px] flex-col gap-4 px-4 lg:flex-row lg:items-center lg:justify-between lg:px-8">
@@ -250,7 +247,6 @@
             </div>
         </section>
 
-        <!-- CATÁLOGO -->
         <section id="catalogo" class="mx-auto max-w-[1500px] px-5 py-14 lg:px-10 lg:py-20">
             <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div>
@@ -263,13 +259,11 @@
             </div>
 
             <div id="catalogGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                <!-- Las tarjetas se generan desde el arreglo de JavaScript -->
             </div>
             <p id="emptyMessage" class="hidden py-12 text-center text-sm text-gray-500 sans">No encontramos discos con
                 esos filtros.</p>
         </section>
 
-        <!-- NOSOTROS / GARANTÍAS -->
         <section id="nosotros" class="border-y border-black/5 bg-white py-16 lg:py-20">
             <div class="mx-auto max-w-[1500px] px-5 lg:px-10">
                 <div class="grid items-center gap-9 lg:grid-cols-2">
@@ -328,7 +322,6 @@
             </div>
         </section>
 
-        <!-- SALA DE AUDICIÓN -->
         <section id="sala" class="mx-auto max-w-[1500px] px-5 py-16 lg:px-10 lg:py-20">
             <div class="relative overflow-hidden rounded-2xl bg-secondary shadow-xl">
                 <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85"
@@ -365,7 +358,6 @@
         </section>
     </main>
 
-    <!-- PIE DE PÁGINA -->
     <footer class="border-t border-black/10 bg-white">
         <div class="mx-auto grid max-w-[1500px] gap-9 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
             <div>
@@ -415,86 +407,8 @@
         </div>
     </footer>
 
-    <script>
-        const records = [
-            { title: "Kind of Blue", artist: "Miles Davis", genre: "jazz", year: 1959, decade: "60s", format: "single", category: "Jazz Modal", price: "$38.00", rating: "5.0", badge: "180g Audiophile", image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=85" },
-            { title: "Abbey Road", artist: "The Beatles", genre: "rock", year: 1969, decade: "60s", format: "single", category: "Rock Clásico", price: "$42.50", rating: "4.9", badge: "Remaster UK Gatefold", image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=85" },
-            { title: "Random Access Memories", artist: "Daft Punk", genre: "electronica", year: 2013, decade: "2000s", format: "double", category: "Nu-Disco", price: "$49.00", rating: "5.0", badge: "Doble LP 180g 10th Anniv", image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=85" },
-            { title: "What's Going On", artist: "Marvin Gaye", genre: "soul", year: 1971, decade: "70s", format: "single", category: "Soul Consciente", price: "$26.00", rating: "4.8", badge: "Original Master Tania", image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=85" },
-            { title: "The Dark Side of the Moon", artist: "Pink Floyd", genre: "rock", year: 1973, decade: "70s", format: "single", category: "Rock Progresivo", price: "$45.00", rating: "5.0", badge: "50 Aniversario Audiophile", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" },
-            { title: "A Love Supreme", artist: "John Coltrane", genre: "jazz", year: 1965, decade: "60s", format: "single", category: "Modal Jazz", price: "$44.00", rating: "4.9", badge: "Impulse! Records 180g", image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=85" },
-            { title: "Rumours", artist: "Fleetwood Mac", genre: "rock", year: 1977, decade: "70s", format: "single", category: "Rock Clásico", price: "$36.50", rating: "4.8", badge: "Warner Records Master", image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=700&q=85" },
-            { title: "Discovery", artist: "Daft Punk", genre: "electronica", year: 2001, decade: "2000s", format: "double", category: "Electrónica", price: "$48.00", rating: "5.0", badge: "Virgin Records Gatefold", image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=85" }
-        ];
+    <script src="js/index.js"></script>
 
-        const catalogGrid = document.getElementById("catalogGrid");
-        const emptyMessage = document.getElementById("emptyMessage");
-        const searchInput = document.getElementById("searchInput");
-        const decadeFilter = document.getElementById("decadeFilter");
-        const formatFilter = document.getElementById("formatFilter");
-        let selectedGenre = "todos";
-
-        function renderCatalog() {
-            const search = searchInput ? searchInput.value.trim().toLowerCase() : "";
-            const filtered = records.filter(record => {
-                const matchesGenre = selectedGenre === "todos" || record.genre === selectedGenre;
-                const matchesDecade = decadeFilter.value === "all" || record.decade === decadeFilter.value;
-                const matchesFormat = formatFilter.value === "all" || record.format === formatFilter.value;
-                const matchesSearch = `${record.title} ${record.artist} ${record.category}`.toLowerCase().includes(search);
-                return matchesGenre && matchesDecade && matchesFormat && matchesSearch;
-            });
-
-            catalogGrid.innerHTML = filtered.map(record => `
-                <article class="catalog-card overflow-hidden rounded-xl border border-black/5 bg-[#FFFCF8] p-3 shadow-sm">
-                    <div class="relative overflow-hidden rounded-lg border border-black/10 bg-[#e8e6e1] p-2">
-                        <span class="absolute left-2 top-2 z-10 rounded bg-secondary/75 px-2 py-1 text-[9px] font-bold text-white sans">${record.badge}</span>
-                        <img src="${record.image}" alt="Imagen ilustrativa de ${record.title}" class="album-cover w-full rounded object-cover">
-                    </div>
-                    <div class="flex items-center justify-between gap-2 pt-3 sans">
-                        <span class="text-[9px] font-bold uppercase tracking-wide text-primary">${record.category} • ${record.year}</span>
-                        <span class="shrink-0 text-[10px] text-gray-600">★ ${record.rating}</span>
-                    </div>
-                    <h3 class="mt-1 truncate text-xl leading-tight" title="${record.title}">${record.title}</h3>
-                    <p class="sans text-xs text-gray-600">${record.artist}</p>
-                    <div class="mt-5 flex items-center justify-between gap-2">
-                        <p class="text-xl">${record.price} <span class="sans text-[9px] text-gray-500">USD</span></p>
-                        <button type="button" class="rounded-lg bg-secondary px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-primary sans" onclick="showRecord('${record.title.replace(/'/g, "\\'")}')">Ver disco →</button>
-                    </div>
-                </article>
-            `).join("");
-
-            emptyMessage.classList.toggle("hidden", filtered.length !== 0);
-        }
-
-        function showRecord(title) {
-            const record = records.find(item => item.title === title);
-            if (record) alert(`${record.title} — ${record.artist}\nAño: ${record.year}\nPrecio: ${record.price} USD\n\nEsta es una ficha demostrativa del catálogo.`);
-        }
-
-        document.querySelectorAll(".genre-chip").forEach(button => {
-            button.addEventListener("click", () => {
-                selectedGenre = button.dataset.genre;
-                document.querySelectorAll(".genre-chip").forEach(chip => {
-                    chip.classList.remove("bg-sky-600", "text-white");
-                    chip.classList.add("bg-[#eee9df]", "text-[#292929]");
-                });
-                button.classList.add("bg-sky-600", "text-white");
-                button.classList.remove("bg-[#eee9df]", "text-[#292929]");
-                renderCatalog();
-            });
-        });
-
-        [decadeFilter, formatFilter].forEach(filter => filter.addEventListener("change", renderCatalog));
-        if (searchInput) searchInput.addEventListener("input", renderCatalog);
-
-        document.getElementById("newsletterForm").addEventListener("submit", event => {
-            event.preventDefault();
-            document.getElementById("newsletterMessage").textContent = "¡Gracias! Tu correo fue registrado en esta demostración.";
-            event.target.reset();
-        });
-
-        renderCatalog();
-    </script>
 </body>
 
 </html>
